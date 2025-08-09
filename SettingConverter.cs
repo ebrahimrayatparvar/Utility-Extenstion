@@ -55,4 +55,55 @@ namespace PayeshReader.Applications.Common
 
     }
 
+
+
+
+
+
+//////////////////////////////
+/// استفاده از کلاس بالا در برنامه ها
+/////////////////////////////
+
+    public class AnalogInput16BitModelApplication
+{
+    public int Number { get; set; }
+    public string Type { get; set; }
+
+    [JsonProperty("Chanal")]
+    public string VirtualChanel { get; set; }
+
+    [JsonProperty("Name")]
+    public string ChanelName { get; set; }
+    public string ChanelType { get; set; }
+    public SettingAnalogInput16Bit Setting { get; set; }
+    public string ColibX { get; set; }
+    public string ColibY { get; set; }
+}
+
+[JsonConverter(typeof(SettingConverter<SettingAnalogInput16Bit>))]
+public class SettingAnalogInput16Bit : IEnumerable<int>
+{
+    public int SelectorANP { get; set; }
+    public int ANP { get; set; }
+    public int ANN { get; set; }
+    public int VRef { get; set; }
+    public int NumberSample { get; set; }
+    public int LED { get; set; }
+
+    public IEnumerator<int> GetEnumerator()
+    {
+        yield return SelectorANP;
+        yield return ANP;
+        yield return ANN;
+        yield return VRef;
+        yield return NumberSample;
+        yield return LED;
+    }
+
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
+    }
+}
+
 }
